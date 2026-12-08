@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chathuranga Bandara — Senior Software Engineer</title>
+
+  <!-- Google Fonts: Anton (Display), Inter (Body), JetBrains Mono (Metadata) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#050505',
+            surface: '#0A0A0A',
+            surfaceLight: '#0E0E0E',
+            hairline: '#1F1F1F',
+            vermilion: '#FF2A00',
+            muted: '#8A8A8A',
+            subtle: '#555555',
+          },
+          fontFamily: {
+            display: ['"Anton"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base Obsidian Styling */
+    html, body {
+      background-color: #050505;
+      color: #F5F5F5;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    ::selection {
+      background-color: #FF2A00;
+      color: #050505;
+    }
+
+    /* Display Typography Helpers */
+    .font-display-tight {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+    }
+
+    .mono-label {
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 11px;
+    }
+
+    /* Giant Hero Name Scaling */
+    .hero-giant-text {
+      font-family: 'Anton', sans-serif;
+      text-transform: uppercase;
+      line-height: 0.84;
+      letter-spacing: -0.02em;
+      color: #FF2A00;
+      user-select: none;
+    }
+
+    /* Seamless Infinite Marquee */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Subtle Tab Content Transition */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .tab-animate {
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Dark-Mode Device Mockup Aesthetics */
+    .mockup-stage {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 70% 25%, rgba(255, 42, 0, 0.12), transparent 55%),
+                  linear-gradient(145deg, #0D0D0D 0%, #070707 100%);
+    }
+
+    .mockup-stage-cyan {
+      background: radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.12), transparent 55%),
+                  linear-gradient(145deg, #0D0F12 0%, #070707 100%);
+    }
+
+    .mockup-stage-amber {
+      background: radial-gradient(circle at 72% 28%, rgba(245, 158, 11, 0.12), transparent 55%),
+                  linear-gradient(145deg, #100E0A 0%, #070707 100%);
+    }
+
+    .mockup-stage-emerald {
+      background: radial-gradient(circle at 70% 25%, rgba(16, 185, 129, 0.12), transparent 55%),
+                  linear-gradient(145deg, #0A100D 0%, #070707 100%);
+    }
+
+    .project-card:hover .mockup-lift {
+      transform: translateY(-6px) scale(1.015);
+    }
+
+    .mockup-lift {
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Subtle Grid Texture for Stages */
+    .grid-bg {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #262626;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF2A00;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-[#F5F5F5] antialiased">
+
+  <!-- ==================== FIXED MINIMAL NAVBAR ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-transparent">
+    <div class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Left: Monogram + Name -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <span class="w-8 h-8 rounded-full border border-[#333333] group-hover:border-vermilion flex items-center justify-center font-mono text-[11px] font-semibold tracking-wider text-white transition-colors">
+          CB
+        </span>
+        <span class="mono-label text-[#B0B0B0] group-hover:text-white transition-colors hidden sm:inline">
+          CHATHURANGA BANDARA
+        </span>
+      </a>
+
+      <!-- Right: Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-9">
+        <a href="#story" class="mono-label text-muted hover:text-white transition-colors">STORY</a>
+        <a href="#projects" class="mono-label text-muted hover:text-white transition-colors">PROJECTS</a>
+        <a href="#impact" class="mono-label text-muted hover:text-white transition-colors">IMPACT</a>
+        <a href="#experience" class="mono-label text-muted hover:text-white transition-colors">EXPERIENCE</a>
+        <a href="#contact" class="mono-label text-muted hover:text-vermilion transition-colors">CONTACT</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 border border-hairline rounded text-muted hover:text-white hover:border-[#333] transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path id="menuIconPath" stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-obsidian border-b border-hairline px-6 py-5 space-y-4">
+      <a href="#story" class="block mono-label text-muted hover:text-white py-1">STORY</a>
+      <a href="#projects" class="block mono-label text-muted hover:text-white py-1">PROJECTS</a>
+      <a href="#impact" class="block mono-label text-muted hover:text-white py-1">IMPACT</a>
+      <a href="#experience" class="block mono-label text-muted hover:text-white py-1">EXPERIENCE</a>
+      <a href="#contact" class="block mono-label text-vermilion py-1">CONTACT</a>
+    </div>
+  </header>
+
+  <!-- ==================== FULL-VIEWPORT PURE TYPOGRAPHIC HERO ==================== -->
+  <section id="top" class="relative min-h-screen w-full flex flex-col justify-between pt-24 sm:pt-28 pb-6 overflow-hidden bg-obsidian">
+    <!-- Top Grid: Left Stacked Titles + Right Intro Copy -->
+    <div class="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex flex-col md:flex-row justify-between items-start gap-8">
+      <!-- Top-Left Stacked Anton Titles -->
+      <div class="font-display-tight text-[42px] sm:text-[54px] lg:text-[62px] text-white tracking-tight select-none">
+        <div>SENIOR</div>
+        <div>SOFTWARE</div>
+        <div>ENGINEER</div>
+        <div>ARCHITECT</div>
+      </div>
+
+      <!-- Top-Right Intro Paragraph -->
+      <div class="md:max-w-[340px] lg:max-w-[380px] md:text-right pt-1">
+        <p class="text-[13px] sm:text-[14px] leading-relaxed text-[#9A9A9A] font-normal">
+          Senior Software Engineer with 5+ years of experience building scalable enterprise web applications, microservices, and cloud-native backends with C#, .NET Core, and SQL Server.
+        </p>
+        <div class="mt-4 flex md:justify-end items-center gap-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-vermilion animate-pulse"></span>
+          <span class="mono-label text-[#777777] text-[10px]">KURUNEGALA, SRI LANKA</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centerpiece: Pure Typographic Giant Full-Width Vermilion Name -->
+    <div class="relative w-full my-auto py-8 sm:py-10 flex flex-col justify-center items-center">
+      <div class="w-full text-center px-2 select-none pointer-events-none leading-none">
+        <div class="hero-giant-text text-[14.5vw] sm:text-[14vw] lg:text-[13.5vw] whitespace-nowrap">
+          CHATHURANGA
+        </div>
+        <div class="hero-giant-text text-[19.5vw] sm:text-[18.5vw] lg:text-[17.5vw] whitespace-nowrap -mt-[1.2vw]">
+          BANDARA
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar: Scroll to Enter Indicator -->
+    <div class="relative z-20 max-w-[1440px] w-full mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <span class="w-8 h-[1px] bg-vermilion inline-block"></span>
+        <span class="mono-label text-[10px] text-[#888888]">SCROLL TO ENTER</span>
+      </div>
+      <div class="mono-label text-[10px] text-[#666666] hidden sm:block">
+        5+ YEARS · ENTERPRISE .NET &amp; CLOUD
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INFINITE SCROLLING MARQUEE ==================== -->
+  <div class="w-full border-y border-hairline bg-obsidian py-3.5 sm:py-4 overflow-hidden select-none">
+    <div class="marquee-track">
+      <!-- Track Set 1 -->
+      <div class="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 font-display-tight text-[24px] sm:text-[32px] lg:text-[38px] text-white tracking-wide">
+        <span>ENTERPRISE .NET</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>MICROSERVICES &amp; KAFKA</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>CLOUD-READY SYSTEMS</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>SQL OPTIMIZATION</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>SHIP RELIABLE CODE</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+      </div>
+      <!-- Track Set 2 (Seamless Duplicate) -->
+      <div class="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 font-display-tight text-[24px] sm:text-[32px] lg:text-[38px] text-white tracking-wide" aria-hidden="true">
+        <span>ENTERPRISE .NET</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>MICROSERVICES &amp; KAFKA</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>CLOUD-READY SYSTEMS</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>SQL OPTIMIZATION</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+        <span>SHIP RELIABLE CODE</span>
+        <span class="text-vermilion text-[18px] sm:text-[22px]">•</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SECTION 1: THE STORY ==================== -->
+  <section id="story" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32 lg:py-36">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+      <!-- Left Sticky Column -->
+      <div class="lg:col-span-5 lg:sticky lg:top-28 reveal">
+        <div class="flex items-center gap-2.5 mb-5">
+          <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+          <span class="mono-label text-muted">THE STORY</span>
+        </div>
+
+        <h2 class="font-display-tight text-[48px] sm:text-[64px] lg:text-[74px] text-white mb-7">
+          FIVE YEARS OF<br />ENTERPRISE<br />RIGOR.
+        </h2>
+
+        <p class="text-[15px] sm:text-[16px] leading-[1.75] text-[#9A9A9A] max-w-[460px] mb-10">
+          Based in Kurunegala, Sri Lanka, I'm a Senior Software Engineer and SLIIT BSc (Hons) IT graduate with 5 years of production experience — building mission-critical hospital microservices, U.S. field-service SaaS platforms, and national tea export systems.
+        </p>
+
+        <!-- Bottom Metadata Row -->
+        <div class="pt-6 border-t border-hairline flex flex-wrap gap-x-5 gap-y-2.5 mono-label text-[10px] leading-relaxed">
+          <div>
+            <span class="text-white font-semibold">SLIIT</span>
+            <span class="text-[#666666]"> · BSC (HONS) INFORMATION TECHNOLOGY</span>
+          </div>
+          <div>
+            <span class="text-white font-semibold">MALIYADEVA MODEL COLLEGE</span>
+            <span class="text-[#666666]"> · PHYSICAL STREAM</span>
+          </div>
+          <div>
+            <span class="text-white font-semibold">NBQSA 2020</span>
+            <span class="text-[#666666]"> · BRONZE AWARD</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: 4 Numbered Philosophy Pillars -->
+      <div class="lg:col-span-7 border-t border-hairline">
+        <!-- Pillar 01 -->
+        <div class="py-9 sm:py-11 border-b border-hairline grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 reveal">
+          <div class="sm:col-span-2 font-mono text-[15px] font-semibold text-vermilion tracking-wider">01</div>
+          <div class="sm:col-span-10">
+            <h3 class="text-[20px] sm:text-[22px] font-semibold text-white tracking-tight mb-3">
+              Architect resilient backends
+            </h3>
+            <p class="text-[14px] sm:text-[15px] leading-[1.75] text-[#8E8E8E]">
+              Five years designing and maintaining enterprise web applications with C#, ASP.NET Core, Web API, and RESTful microservices—including real-time Kafka event streaming for healthcare.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 02 -->
+        <div class="py-9 sm:py-11 border-b border-hairline grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 reveal">
+          <div class="sm:col-span-2 font-mono text-[15px] font-semibold text-vermilion tracking-wider">02</div>
+          <div class="sm:col-span-10">
+            <h3 class="text-[20px] sm:text-[22px] font-semibold text-white tracking-tight mb-3">
+              Optimize where it counts
+            </h3>
+            <p class="text-[14px] sm:text-[15px] leading-[1.75] text-[#8E8E8E]">
+              Hands-on SQL Server and MySQL mastery through stored procedures, indexing strategies, and query tuning that measurably cut execution time and improve system reliability.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 03 -->
+        <div class="py-9 sm:py-11 border-b border-hairline grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 reveal">
+          <div class="sm:col-span-2 font-mono text-[15px] font-semibold text-vermilion tracking-wider">03</div>
+          <div class="sm:col-span-10">
+            <h3 class="text-[20px] sm:text-[22px] font-semibold text-white tracking-tight mb-3">
+              Multi-stack backend versatility
+            </h3>
+            <p class="text-[14px] sm:text-[15px] leading-[1.75] text-[#8E8E8E]">
+              Combining deep .NET expertise with hands-on experience in Node.js, Java/Spring Boot, PHP/Laravel, Angular, and Vue.js to ship end-to-end solutions across teams.
+            </p>
+          </div>
+        </div>
+
+        <!-- Pillar 04 -->
+        <div class="py-9 sm:py-11 border-b border-hairline grid grid-cols-1 sm:grid-cols-12 gap-4 sm:gap-6 reveal">
+          <div class="sm:col-span-2 font-mono text-[15px] font-semibold text-vermilion tracking-wider">04</div>
+          <div class="sm:col-span-10">
+            <h3 class="text-[20px] sm:text-[22px] font-semibold text-white tracking-tight mb-3">
+              Cloud-native &amp; award-winning craft
+            </h3>
+            <p class="text-[14px] sm:text-[15px] leading-[1.75] text-[#8E8E8E]">
+              Actively expanding into Azure, AWS, Docker, and CI/CD automation—grounded in an early NBQSA National ICT Bronze Award for AI-powered real-time monitoring.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: SELECTED PROJECTS ==================== -->
+  <section id="projects" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-20 sm:py-28">
+    <!-- Section Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 reveal">
+      <div>
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+          <span class="mono-label text-muted">SELECTED PROJECTS</span>
+        </div>
+        <h2 class="font-display-tight text-[48px] sm:text-[66px] lg:text-[78px] text-white">
+          SYSTEMS BUILT<br />FOR SCALE.
+        </h2>
+      </div>
+      <div class="mono-label text-muted pb-2">04 / BUILDS</div>
+    </div>
+
+    <!-- 2x2 Dark Showcase Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+
+      <!-- ===== CARD 01: VIDA 4 HEALTH CARE SYSTEM ===== -->
+      <article class="project-card group reveal">
+        <!-- Dark Visual Stage -->
+        <div class="mockup-stage grid-bg rounded-md border border-hairline aspect-[16/10] p-5 sm:p-6 flex flex-col justify-between">
+          <!-- Stage Top Bar -->
+          <div class="flex items-center justify-between z-10">
+            <span class="mono-label text-[10px] text-[#777777]">01 / HEALTHCARE PLATFORM</span>
+            <span class="px-2.5 py-1 rounded-full border border-[#2B2B2B] bg-black/60 mono-label text-[9px] text-[#CCCCCC]">
+              .NET CORE · KAFKA · ANGULAR
+            </span>
+          </div>
+
+          <!-- Custom Dark Laptop + Phone Dashboard Mockup -->
+          <div class="mockup-lift relative flex items-end justify-center gap-3 sm:gap-4 my-auto pt-4">
+            <!-- Laptop Frame -->
+            <div class="w-[74%] bg-[#09090B] border border-[#27272A] rounded-t-lg shadow-2xl overflow-hidden">
+              <!-- Top Browser Chrome -->
+              <div class="h-5 bg-[#121215] border-b border-[#1F1F23] px-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#333]"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#333]"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#333]"></span>
+                </div>
+                <span class="font-mono text-[7px] text-[#666] tracking-wider">VIDA4.HOSPITAL.OS // KAFKA STREAM</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+              </div>
+              <!-- Dashboard Body -->
+              <div class="p-3 sm:p-3.5 grid grid-cols-12 gap-2">
+                <!-- Sidebar -->
+                <div class="col-span-3 space-y-1.5 border-r border-[#1A1A1E] pr-2">
+                  <div class="font-display text-[11px] text-white tracking-wide">VIDA 4</div>
+                  <div class="h-1.5 w-full bg-vermilion/80 rounded-sm"></div>
+                  <div class="h-1.5 w-4/5 bg-[#222] rounded-sm"></div>
+                  <div class="h-1.5 w-3/4 bg-[#1C1C1F] rounded-sm"></div>
+                  <div class="h-1.5 w-5/6 bg-[#1C1C1F] rounded-sm"></div>
+                </div>
+                <!-- Main Telemetry -->
+                <div class="col-span-9 space-y-2">
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <div class="bg-[#111114] border border-[#1E1E22] p-1.5 rounded">
+                      <div class="font-mono text-[6px] text-[#666]">EVENTS/SEC</div>
+                      <div class="font-mono text-[10px] text-white font-semibold">14.2K</div>
+                    </div>
+                    <div class="bg-[#111114] border border-[#1E1E22] p-1.5 rounded">
+                      <div class="font-mono text-[6px] text-[#666]">SERVICES</div>
+                      <div class="font-mono text-[10px] text-vermilion font-semibold">24 UP</div>
+                    </div>
+                    <div class="bg-[#111114] border border-[#1E1E22] p-1.5 rounded">
+                      <div class="font-mono text-[6px] text-[#666]">LATENCY</div>
+                      <div class="font-mono text-[10px] text-emerald-400 font-semibold">18ms</div>
+                    </div>
+                  </div>
+                  <!-- SVG Pulse Graph -->
+                  <div class="bg-[#111114] border border-[#1E1E22] p-2 rounded">
+                    <svg viewBox="0 0 200 45" class="w-full h-10">
+                      <path d="M0 32 L25 30 L45 20 L65 26 L85 10 L105 22 L125 14 L150 18 L175 8 L200 15" fill="none" stroke="#FF2A00" stroke-width="1.8"/>
+                      <path d="M0 32 L25 30 L45 20 L65 26 L85 10 L105 22 L125 14 L150 18 L175 8 L200 15 L200 45 L0 45 Z" fill="#FF2A00" fill-opacity="0.1"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone Companion Frame -->
+            <div class="w-[21%] bg-[#09090B] border border-[#2D2D32] rounded-lg p-2 shadow-2xl hidden sm:block">
+              <div class="w-6 h-1 bg-[#222] rounded-full mx-auto mb-2"></div>
+              <div class="font-mono text-[6px] text-vermilion mb-1">TRIAGE LIVE</div>
+              <div class="space-y-1.5">
+                <div class="h-4 bg-[#141418] border border-[#222] rounded px-1 flex items-center justify-between">
+                  <span class="w-4 h-1 bg-[#555] rounded"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                </div>
+                <div class="h-4 bg-[#141418] border border-[#222] rounded px-1 flex items-center justify-between">
+                  <span class="w-5 h-1 bg-[#555] rounded"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+                </div>
+                <div class="h-6 bg-vermilion/15 border border-vermilion/30 rounded"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card Meta Below Stage -->
+        <div class="pt-5 border-t border-hairline mt-5">
+          <div class="flex items-start justify-between gap-4 mb-2.5">
+            <h3 class="text-[21px] sm:text-[23px] font-semibold text-white group-hover:text-vermilion transition-colors">
+              Vida 4 Health Care System
+            </h3>
+            <div class="text-right shrink-0">
+              <div class="mono-label text-[10px] text-muted">2026</div>
+              <div class="mono-label text-[10px] text-vermilion mt-0.5">MICROSERVICES · SAUDI ARABIA</div>
+            </div>
+          </div>
+          <p class="text-[14px] leading-[1.7] text-[#8C8C8C] mb-4">
+            Hospital-focused enterprise platform at Cloud Solutions Internationals. Designed C#/.NET Core microservices, integrated Kafka for real-time event streaming, and built responsive Angular 10 modules.
+          </p>
+          <div class="mono-label text-[10px] text-[#666666]">
+            C# · .NET CORE · APACHE KAFKA · ANGULAR 10
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== CARD 02: REALGREEN FIELD SERVICE ===== -->
+      <article class="project-card group reveal">
+        <div class="mockup-stage-cyan grid-bg rounded-md border border-hairline aspect-[16/10] p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between z-10">
+            <span class="mono-label text-[10px] text-[#777777]">02 / ENTERPRISE SAAS</span>
+            <span class="px-2.5 py-1 rounded-full border border-[#2B2B2B] bg-black/60 mono-label text-[9px] text-[#CCCCCC]">
+              ASP.NET CORE · SQL SERVER
+            </span>
+          </div>
+
+          <div class="mockup-lift relative flex items-end justify-center gap-3 sm:gap-4 my-auto pt-4">
+            <!-- Laptop Frame -->
+            <div class="w-[74%] bg-[#090B0E] border border-[#232A35] rounded-t-lg shadow-2xl overflow-hidden">
+              <div class="h-5 bg-[#10141B] border-b border-[#1D2430] px-2.5 flex items-center justify-between">
+                <div class="flex items-center gap-1">
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#334155]"></span>
+                  <span class="w-1.5 h-1.5 rounded-full bg-[#334155]"></span>
+                </div>
+                <span class="font-mono text-[7px] text-[#64748B]">REALGREEN.FSM // REST API &amp; SQL</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>
+              </div>
+              <div class="p-3 sm:p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="font-display text-[12px] text-white tracking-wide">REALGREEN DISPATCH</div>
+                  <span class="px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-400 font-mono text-[6px]">U.S. FLEET ACTIVE</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                  <div class="bg-[#0F131A] border border-[#1E2633] p-1.5 rounded">
+                    <div class="font-mono text-[6px] text-[#64748B]">ROUTES</div>
+                    <div class="font-mono text-[10px] text-white font-semibold">1,284</div>
+                  </div>
+                  <div class="bg-[#0F131A] border border-[#1E2633] p-1.5 rounded">
+                    <div class="font-mono text-[6px] text-[#64748B]">SQL TUNING</div>
+                    <div class="font-mono text-[10px] text-sky-400 font-semibold">-42% MS</div>
+                  </div>
+                  <div class="bg-[#0F131A] border border-[#1E2633] p-1.5 rounded">
+                    <div class="font-mono text-[6px] text-[#64748B]">API SYNC</div>
+                    <div class="font-mono text-[10px] text-emerald-400 font-semibold">99.98%</div>
+                  </div>
+                </div>
+                <!-- Data Table Rows -->
+                <div class="bg-[#0F131A] border border-[#1E2633] rounded p-2 space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="w-16 h-1.5 bg-[#334155] rounded"></span>
+                    <span class="w-10 h-1.5 bg-sky-500/50 rounded"></span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="w-20 h-1.5 bg-[#263040] rounded"></span>
+                    <span class="w-8 h-1.5 bg-emerald-500/50 rounded"></span>
+                  </div>
+                  <div class="flex items-center justify-between">
+                    <span class="w-14 h-1.5 bg-[#263040] rounded"></span>
+                    <span class="w-12 h-1.5 bg-[#334155] rounded"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mobile Field App Frame -->
+            <div class="w-[21%] bg-[#090B0E] border border-[#232A35] rounded-lg p-2 shadow-2xl hidden sm:block">
+              <div class="w-6 h-1 bg-[#1E2633] rounded-full mx-auto mb-2"></div>
+              <div class="font-mono text-[6px] text-sky-400 mb-1">FIELD APP</div>
+              <div class="h-10 bg-[#0F131A] border border-[#1E2633] rounded mb-1.5 flex items-center justify-center">
+                <div class="w-4 h-4 rounded-full border border-sky-400/60 flex items-center justify-center">
+                  <div class="w-1.5 h-1.5 rounded-full bg-sky-400"></div>
+                </div>
+              </div>
+              <div class="h-2.5 bg-sky-500/20 rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-hairline mt-5">
+          <div class="flex items-start justify-between gap-4 mb-2.5">
+            <h3 class="text-[21px] sm:text-[23px] font-semibold text-white group-hover:text-vermilion transition-colors">
+              RealGreen Field Service
+            </h3>
+            <div class="text-right shrink-0">
+              <div class="mono-label text-[10px] text-muted">2024–2026</div>
+              <div class="mono-label text-[10px] text-vermilion mt-0.5">U.S. FIELD SERVICE · API</div>
+            </div>
+          </div>
+          <p class="text-[14px] leading-[1.7] text-[#8C8C8C] mb-4">
+            Leading field service management platform for U.S. lawn care, landscaping, and pest control businesses (IGT1 Lanka &amp; IFS R&amp;D). Engineered MVC modules, REST APIs, DevExpress UI, and SQL optimizations.
+          </p>
+          <div class="mono-label text-[10px] text-[#666666]">
+            ASP.NET CORE · MVC · SQL SERVER · DEVEXPRESS · AJAX
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== CARD 03: TEA BROKERING & AUCTION SUITE ===== -->
+      <article class="project-card group reveal">
+        <div class="mockup-stage-amber grid-bg rounded-md border border-hairline aspect-[16/10] p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between z-10">
+            <span class="mono-label text-[10px] text-[#777777]">03 / EXPORT PLATFORM</span>
+            <span class="px-2.5 py-1 rounded-full border border-[#2B2B2B] bg-black/60 mono-label text-[9px] text-[#CCCCCC]">
+              C# · ASP.NET · DEVEXPRESS
+            </span>
+          </div>
+
+          <div class="mockup-lift relative flex items-end justify-center my-auto pt-4">
+            <div class="w-[86%] bg-[#0B0A08] border border-[#2B261E] rounded-t-lg shadow-2xl overflow-hidden">
+              <div class="h-5 bg-[#14120E] border-b border-[#242018] px-2.5 flex items-center justify-between">
+                <span class="font-mono text-[7px] text-[#9A8B70]">CEYLON TEA AUCTION // BROKERING ENGINE</span>
+                <span class="font-mono text-[7px] text-amber-400">LIVE LOTS</span>
+              </div>
+              <div class="p-3.5 grid grid-cols-12 gap-2.5">
+                <div class="col-span-7 space-y-2">
+                  <div class="font-display text-[12px] text-white tracking-wide">COLOMBO AUCTION LEDGER</div>
+                  <div class="space-y-1.5">
+                    <div class="bg-[#14120E] border border-[#262118] px-2 py-1.5 rounded flex justify-between items-center">
+                      <span class="font-mono text-[7px] text-[#CCC]">JOHN KEELLS</span>
+                      <span class="font-mono text-[7px] text-amber-400">LOT #408</span>
+                    </div>
+                    <div class="bg-[#14120E] border border-[#262118] px-2 py-1.5 rounded flex justify-between items-center">
+                      <span class="font-mono text-[7px] text-[#CCC]">BARTLEET</span>
+                      <span class="font-mono text-[7px] text-emerald-400">CLEARED</span>
+                    </div>
+                    <div class="bg-[#14120E] border border-[#262118] px-2 py-1.5 rounded flex justify-between items-center">
+                      <span class="font-mono text-[7px] text-[#CCC]">ASIA SIYAKA</span>
+                      <span class="font-mono text-[7px] text-amber-400">LOT #512</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-span-5 bg-[#14120E] border border-[#262118] rounded p-2 flex flex-col justify-between">
+                  <div class="font-mono text-[6px] text-[#888]">EXPORT VOLUME</div>
+                  <div class="flex items-end gap-1.5 h-14 pt-2">
+                    <div class="w-1/4 bg-[#2C261C] h-1/2 rounded-t"></div>
+                    <div class="w-1/4 bg-[#3D3324] h-3/4 rounded-t"></div>
+                    <div class="w-1/4 bg-amber-500/60 h-2/3 rounded-t"></div>
+                    <div class="w-1/4 bg-amber-400 h-full rounded-t"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-hairline mt-5">
+          <div class="flex items-start justify-between gap-4 mb-2.5">
+            <h3 class="text-[21px] sm:text-[23px] font-semibold text-white group-hover:text-vermilion transition-colors">
+              Tea Brokering &amp; Auction Suite
+            </h3>
+            <div class="text-right shrink-0">
+              <div class="mono-label text-[10px] text-muted">2022–2024</div>
+              <div class="mono-label text-[10px] text-vermilion mt-0.5">ENTERPRISE · SRI LANKA</div>
+            </div>
+          </div>
+          <p class="text-[14px] leading-[1.7] text-[#8C8C8C] mb-4">
+            Web-based auction and brokering system at Circa Solutions streamlining Sri Lankan tea exports for John Keells, Bartleet, and Asia Siyaka with RESTful APIs and responsive DevExpress interfaces.
+          </p>
+          <div class="mono-label text-[10px] text-[#666666]">
+            C# · ASP.NET · SQL SERVER · REST APIS · JQUERY
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== CARD 04: SMART CHICK BROODER ===== -->
+      <article class="project-card group reveal">
+        <div class="mockup-stage-emerald grid-bg rounded-md border border-hairline aspect-[16/10] p-5 sm:p-6 flex flex-col justify-between">
+          <div class="flex items-center justify-between z-10">
+            <span class="mono-label text-[10px] text-[#777777]">04 / AI &amp; IOT MONITORING</span>
+            <span class="px-2.5 py-1 rounded-full border border-[#2B2B2B] bg-black/60 mono-label text-[9px] text-[#CCCCCC]">
+              PYTHON · KERAS · ALERTS
+            </span>
+          </div>
+
+          <div class="mockup-lift relative flex items-end justify-center gap-3 sm:gap-4 my-auto pt-4">
+            <div class="w-[74%] bg-[#080C0A] border border-[#1E2D24] rounded-t-lg shadow-2xl overflow-hidden">
+              <div class="h-5 bg-[#0F1713] border-b border-[#1A2920] px-2.5 flex items-center justify-between">
+                <span class="font-mono text-[7px] text-[#6B8E78]">SMART BROODER // KERAS VISION</span>
+                <span class="font-mono text-[7px] text-emerald-400">NBQSA BRONZE</span>
+              </div>
+              <div class="p-3.5 grid grid-cols-12 gap-2">
+                <!-- Vision Bounding Box Preview -->
+                <div class="col-span-7 bg-[#0D1410] border border-[#1C2C23] rounded p-2 relative h-24 flex items-center justify-center">
+                  <div class="w-16 h-12 border border-dashed border-emerald-400/70 rounded flex items-center justify-center">
+                    <span class="font-mono text-[6px] text-emerald-400">SAFE · 98.4%</span>
+                  </div>
+                  <span class="absolute top-1.5 left-1.5 font-mono text-[6px] text-[#666]">CAM-01</span>
+                </div>
+                <!-- Thermal & Alert Metrics -->
+                <div class="col-span-5 space-y-1.5">
+                  <div class="bg-[#0D1410] border border-[#1C2C23] p-1.5 rounded">
+                    <div class="font-mono text-[6px] text-[#6B8E78]">TEMP</div>
+                    <div class="font-mono text-[11px] text-white font-semibold">32.4°C</div>
+                  </div>
+                  <div class="bg-[#0D1410] border border-vermilion/40 p-1.5 rounded">
+                    <div class="font-mono text-[6px] text-vermilion">PREDATOR AI</div>
+                    <div class="font-mono text-[8px] text-white">ARMED</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Alert Mobile Frame -->
+            <div class="w-[21%] bg-[#080C0A] border border-[#1E2D24] rounded-lg p-2 shadow-2xl hidden sm:block">
+              <div class="w-6 h-1 bg-[#1E2D24] rounded-full mx-auto mb-2"></div>
+              <div class="font-mono text-[6px] text-emerald-400 mb-1">FARMER SMS</div>
+              <div class="bg-emerald-500/10 border border-emerald-500/30 rounded p-1.5 mb-1.5">
+                <div class="h-1 w-full bg-emerald-400/60 rounded mb-1"></div>
+                <div class="h-1 w-2/3 bg-emerald-400/40 rounded"></div>
+              </div>
+              <div class="h-3 bg-[#131F18] rounded"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-5 border-t border-hairline mt-5">
+          <div class="flex items-start justify-between gap-4 mb-2.5">
+            <h3 class="text-[21px] sm:text-[23px] font-semibold text-white group-hover:text-vermilion transition-colors">
+              Smart Chick Brooder
+            </h3>
+            <div class="text-right shrink-0">
+              <div class="mono-label text-[10px] text-muted">2020</div>
+              <div class="mono-label text-[10px] text-vermilion mt-0.5">NBQSA BRONZE · AI/ML</div>
+            </div>
+          </div>
+          <p class="text-[14px] leading-[1.7] text-[#8C8C8C] mb-4">
+            National ICT Awards Bronze-winning intelligent monitoring system built with Keras and Python to detect predator attacks and track brooder temperatures, triggering real-time farmer alerts.
+          </p>
+          <div class="mono-label text-[10px] text-[#666666]">
+            PYTHON · KERAS · COMPUTER VISION · REAL-TIME ALERTS
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: BY THE NUMBERS + ARSENAL ==================== -->
+  <section id="impact" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
+    <div class="reveal">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+        <span class="mono-label text-muted">BY THE NUMBERS</span>
+      </div>
+      <h2 class="font-display-tight text-[44px] sm:text-[60px] lg:text-[70px] text-white mb-12">
+        CODE, SCALE, AND DELIVERY.
+      </h2>
+    </div>
+
+    <!-- 4-Column Hairline Stats Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-hairline reveal">
+      <!-- Stat 1 -->
+      <div class="py-10 sm:py-12 sm:pr-8 border-b sm:border-b lg:border-b-0 sm:border-r border-hairline">
+        <div class="font-display-tight text-[64px] sm:text-[76px] text-white mb-4">05+</div>
+        <div class="mono-label text-[10px] leading-relaxed text-muted max-w-[200px]">
+          YEARS BUILDING ENTERPRISE SOFTWARE
+        </div>
+      </div>
+
+      <!-- Stat 2 -->
+      <div class="py-10 sm:py-12 sm:px-8 border-b lg:border-b-0 lg:border-r border-hairline">
+        <div class="font-display-tight text-[64px] sm:text-[76px] text-white mb-4">05</div>
+        <div class="mono-label text-[10px] leading-relaxed text-muted max-w-[220px]">
+          ENGINEERING ROLES ACROSS SAUDI, U.S. &amp; SRI LANKA
+        </div>
+      </div>
+
+      <!-- Stat 3 -->
+      <div class="py-10 sm:py-12 sm:pr-8 lg:px-8 border-b sm:border-b-0 sm:border-r border-hairline">
+        <div class="font-display-tight text-[64px] sm:text-[76px] text-white mb-4">2020</div>
+        <div class="mono-label text-[10px] leading-relaxed text-muted max-w-[220px]">
+          NBQSA NATIONAL ICT AWARDS BRONZE WINNER
+        </div>
+      </div>
+
+      <!-- Stat 4 -->
+      <div class="py-10 sm:py-12 sm:pl-8">
+        <div class="font-display-tight text-[64px] sm:text-[76px] text-white mb-4">BSc</div>
+        <div class="mono-label text-[10px] leading-relaxed text-muted max-w-[220px]">
+          HONS IN INFORMATION TECHNOLOGY AT SLIIT
+        </div>
+      </div>
+    </div>
+
+    <!-- Technical Arsenal Row -->
+    <div class="pt-12 pb-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start reveal">
+      <div class="lg:col-span-3 flex items-center gap-2.5 pt-2">
+        <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+        <span class="mono-label text-muted">TECHNICAL ARSENAL</span>
+      </div>
+
+      <div class="lg:col-span-9 flex flex-wrap gap-2.5">
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">C#</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">ASP.NET CORE</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">WEB API</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">MS SQL SERVER</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">KAFKA</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">ANGULAR</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">JAVA / SPRING BOOT</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">NODE.JS</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">PHP / LARAVEL</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">VUE.JS</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">PYTHON / KERAS</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">MYSQL</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">AZURE &amp; AWS</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">DOCKER &amp; CI/CD</span>
+        <span class="px-3.5 py-2 border border-hairline bg-surface hover:border-vermilion hover:text-white transition-colors mono-label text-[11px] text-[#CCCCCC]">GIT &amp; JIRA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: CAREER & RECOGNITION (INTERACTIVE TABS) ==================== -->
+  <section id="experience" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 py-24 sm:py-32">
+    <div class="reveal mb-14">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+        <span class="mono-label text-muted">CAREER &amp; RECOGNITION</span>
+      </div>
+      <h2 class="font-display-tight text-[44px] sm:text-[62px] lg:text-[72px] text-white">
+        THE ENGINEERING JOURNEY.
+      </h2>
+    </div>
+
+    <!-- 3-Column Interactive Split View -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start reveal">
+      <!-- Left Column: 5 Clickable Experience Rows -->
+      <div id="experienceList" class="lg:col-span-5 border-t border-hairline">
+        <!-- Rendered dynamically by JS for clean active state management -->
+      </div>
+
+      <!-- Center Column: Dynamic Editorial Quote & Tags -->
+      <div id="experienceDetail" class="lg:col-span-5 pt-2 lg:pt-4">
+        <!-- Populated dynamically by JS -->
+      </div>
+
+      <!-- Right Column: Tall Dark Bordered Showcase Card -->
+      <div id="experienceCard" class="lg:col-span-2">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: LET'S BUILD (CONTACT CTA & FOOTER) ==================== -->
+  <section id="contact" class="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-12">
+    <div class="reveal">
+      <div class="flex items-center gap-2.5 mb-5">
+        <span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>
+        <span class="mono-label text-muted">LET'S BUILD</span>
+      </div>
+
+      <h2 class="font-display-tight text-[52px] sm:text-[76px] lg:text-[96px] text-white max-w-[920px] mb-7">
+        HAVE A HARD PROBLEM<br />WORTH SOLVING?
+      </h2>
+
+      <p class="text-[15px] sm:text-[17px] leading-relaxed text-[#8E8E8E] max-w-[540px] mb-12">
+        Open to Senior Software Engineer roles, cloud-native .NET architectures, and ambitious collaborations. I read every message I'm sent.
+      </p>
+
+      <!-- Giant Clickable Email + Copy Button -->
+      <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-6">
+        <a href="mailto:chathurnawarathne@gmail.com" class="group inline-flex items-center gap-3 text-[24px] sm:text-[42px] lg:text-[56px] font-semibold tracking-tight text-white hover:text-[#E5E5E5] transition-colors break-all">
+          <span>chathurnawarathne@gmail.com</span>
+          <span class="text-vermilion inline-block transition-transform duration-300 group-hover:translate-x-1.5 group-hover:-translate-y-1.5">↗</span>
+        </a>
+
+        <button id="copyEmailBtn" type="button" class="px-3.5 py-2 border border-hairline hover:border-vermilion bg-surface rounded mono-label text-[10px] text-muted hover:text-white transition-colors">
+          COPY EMAIL
+        </button>
+      </div>
+
+      <!-- Clickable Phone -->
+      <div class="mb-20">
+        <a href="tel:+94768903535" class="mono-label text-[13px] text-[#9A9A9A] hover:text-vermilion transition-colors">
+          +94 76 890 35 35
+        </a>
+      </div>
+    </div>
+
+    <!-- Footer Separated by 1px Hairline -->
+    <footer class="border-t border-hairline pt-10 pb-4 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <!-- Left: Name + Location -->
+      <div class="md:col-span-5">
+        <div class="font-display-tight text-[28px] sm:text-[32px] text-white mb-2">
+          CHATHURANGA BANDARA
+        </div>
+        <div class="mono-label text-[10px] text-[#666666]">
+          KURUNEGALA, SRI LANKA · BUILT WITH RIGOR.
+        </div>
+      </div>
+
+      <!-- Middle: Direct Links -->
+      <div class="md:col-span-3 flex flex-col gap-2.5 text-[13px] text-muted">
+        <a href="https://www.linkedin.com/search/results/all/?keywords=Chathuranga%20Bandara" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors w-fit">LinkedIn</a>
+        <a href="mailto:chathurnawarathne@gmail.com" class="hover:text-white transition-colors w-fit">Email</a>
+        <a href="tel:+94768903535" class="hover:text-white transition-colors w-fit">Phone</a>
+      </div>
+
+      <!-- Right: Copyright -->
+      <div class="md:col-span-4 md:text-right mono-label text-[10px] text-[#555555]">
+        © 2026 CHATHURANGA BANDARA. ALL RIGHTS RESERVED.
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#111111] border border-vermilion px-4 py-3 rounded shadow-2xl flex items-center gap-2.5">
+    <span class="w-2 h-2 rounded-full bg-vermilion"></span>
+    <span id="toastMessage" class="mono-label text-[11px] text-white">COPIED TO CLIPBOARD</span>
+  </div>
+
+  <!-- ==================== INTERACTIVE SCRIPTS ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- 1. Experience Data (Interactive Tabs) ----------
+      const experiences = [
+        {
+          index: '01',
+          company: 'Cloud Solutions Internationals',
+          roleLine: 'SENIOR SOFTWARE ENGINEER · MAR 2026 – JUL 2026',
+          quote: '“Contributed to the Vida 4 Health Care System in Saudi Arabia—designing scalable C#/.NET Core microservices, integrating Kafka for real-time event streaming, and building responsive Angular 10 hospital workflow modules.”',
+          subtitle: 'SENIOR SOFTWARE ENGINEER · VIDA 4 HEALTH CARE SYSTEM (SAUDI ARABIA)',
+          tags: ['C# / .NET CORE', 'MICROSERVICES', 'APACHE KAFKA', 'ANGULAR 10'],
+          category: 'HEALTHCARE',
+          watermark: 'VIDA 4',
+          caption: 'HOSPITAL MICROSERVICES'
+        },
+        {
+          index: '02',
+          company: 'IGT1 Lanka & IFS R&D',
+          roleLine: 'SOFTWARE ENGINEER · JAN 2024 – MAR 2026',
+          quote: '“Engineered and optimized enterprise web modules and RESTful APIs for RealGreen—a leading U.S. field service management platform—driving major SQL Server query speedups and responsive DevExpress interfaces in Agile sprints.”',
+          subtitle: 'SOFTWARE ENGINEER · REALGREEN FIELD SERVICE MANAGEMENT SYSTEM',
+          tags: ['ASP.NET CORE', 'SQL SERVER', 'REST APIS', 'DEVEXPRESS & AJAX'],
+          category: 'U.S. SAAS',
+          watermark: 'REALGREEN',
+          caption: 'FIELD SERVICE PLATFORM'
+        },
+        {
+          index: '03',
+          company: 'Circa Solutions',
+          roleLine: 'ASSOCIATE SOFTWARE ENGINEER · OCT 2022 – JAN 2024',
+          quote: '“Built core ASP.NET, C#, and SQL Server modules for Sri Lanka’s Tea Brokering & Auction Management System, streamlining export workflows for John Keells, Bartleet, and Asia Siyaka with integrated REST APIs.”',
+          subtitle: 'ASSOCIATE SOFTWARE ENGINEER · TEA BROKERING & AUCTION SUITE',
+          tags: ['C# / ASP.NET', 'SQL SERVER', 'DEVEXPRESS', 'TEA EXPORTS'],
+          category: 'EXPORTS',
+          watermark: 'AUCTION',
+          caption: 'NATIONAL TEA BROKERING'
+        },
+        {
+          index: '04',
+          company: 'Exam Genius',
+          roleLine: 'ASSOCIATE SOFTWARE ENGINEER · OCT 2020 – OCT 2022',
+          quote: '“Developed the Athena Teacher Portal from the ground up using PHP (Laravel), Vue.js, and MySQL—enabling registered educators to monitor student progress and academic activities through a fast, intuitive interface.”',
+          subtitle: 'ASSOCIATE SOFTWARE ENGINEER · ATHENA TEACHER PORTAL',
+          tags: ['PHP / LARAVEL', 'VUE.JS', 'MYSQL', 'EDTECH PORTAL'],
+          category: 'EDTECH',
+          watermark: 'ATHENA',
+          caption: 'TEACHER PORTAL'
+        },
+        {
+          index: '05',
+          company: 'NBQSA & SLIIT',
+          roleLine: 'BRONZE AWARD · BSC (HONS) IT',
+          quote: '“Earned the 2020 NBQSA National ICT Bronze Award for the Smart Chick Brooder (Keras & Python predator/temperature monitoring) while completing a BSc (Hons) in Information Technology at SLIIT.”',
+          subtitle: 'NATIONAL ICT AWARDS BRONZE (2020) · SLIIT BSC (HONS) IT (2017–2021)',
+          tags: ['NBQSA BRONZE', 'PYTHON & KERAS', 'SLIIT HONORS', 'MALIYADEVA'],
+          category: 'AWARD',
+          watermark: 'NBQSA',
+          caption: 'NATIONAL ICT BRONZE'
+        }
+      ];
+
+      let activeIndex = 0;
+      const listEl = document.getElementById('experienceList');
+      const detailEl = document.getElementById('experienceDetail');
+      const cardEl = document.getElementById('experienceCard');
+
+      function renderExperience() {
+        // Render Left Rows
+        listEl.innerHTML = experiences.map((item, idx) => {
+          const isActive = idx === activeIndex;
+          return `
+            <button
+              type="button"
+              data-idx="${idx}"
+              class="exp-tab-btn w-full text-left py-6 border-b border-hairline flex items-center justify-between gap-4 transition-colors group ${isActive ? 'text-white' : 'text-[#666666] hover:text-[#BDBDBD]'}"
+            >
+              <div class="flex items-start gap-5">
+                <span class="font-mono text-[12px] pt-1 transition-colors ${isActive ? 'text-vermilion font-semibold' : 'text-[#4A4A4A] group-hover:text-[#888]'}">
+                  ${item.index}
+                </span>
+                <div>
+                  <div class="text-[19px] sm:text-[21px] font-semibold tracking-tight transition-colors ${isActive ? 'text-white' : 'text-[#7A7A7A] group-hover:text-[#CCCCCC]'}">
+                    ${item.company}
+                  </div>
+                  <div class="mono-label text-[10px] mt-1 ${isActive ? 'text-[#8E8E8E]' : 'text-[#4D4D4D]'}">
+                    ${item.roleLine}
+                  </div>
+                </div>
+              </div>
+              <span class="h-[2px] transition-all duration-300 shrink-0 ${isActive ? 'w-7 bg-vermilion' : 'w-0 bg-transparent'}"></span>
+            </button>
+          `;
+        }).join('');
+
+        // Render Center Detail
+        const active = experiences[activeIndex];
+        detailEl.innerHTML = `
+          <div class="tab-animate">
+            <p class="text-[22px] sm:text-[26px] lg:text-[28px] font-medium leading-[1.35] text-white tracking-tight mb-7">
+              ${active.quote}
+            </p>
+            <div class="mono-label text-[10px] text-[#7A7A7A] mb-5">
+              ${active.subtitle}
+            </div>
+            <div class="flex flex-wrap gap-2">
+              ${active.tags.map(tag => `
+                <span class="px-3 py-1.5 border border-hairline bg-surface mono-label text-[10px] text-[#A8A8A8]">
+                  ${tag}
+                </span>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        // Render Right Showcase Card
+        cardEl.innerHTML = `
+          <div class="tab-animate border border-hairline bg-surface rounded-sm p-5 min-h-[260px] lg:min-h-[340px] flex flex-col justify-between relative overflow-hidden">
+            <div class="flex items-center justify-between gap-2 z-10">
+              <span class="font-mono text-[11px] text-[#777777]">${active.index}</span>
+              <span class="px-2.5 py-1 rounded-full border border-[#2A2A2A] mono-label text-[9px] text-[#CCCCCC]">
+                ${active.category}
+              </span>
+            </div>
+
+            <div class="my-auto py-8 text-center select-none pointer-events-none">
+              <div class="font-display-tight text-[42px] sm:text-[48px] text-[#1A1A1A] tracking-tight leading-none break-words">
+                ${active.watermark}
+              </div>
+            </div>
+
+            <div class="mono-label text-[10px] text-[#666666] z-10">
+              ${active.caption}
+            </div>
+          </div>
+        `;
+
+        // Bind Click Listeners
+        document.querySelectorAll('.exp-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const newIdx = Number(btn.getAttribute('data-idx'));
+            if (newIdx !== activeIndex) {
+              activeIndex = newIdx;
+              renderExperience();
+            }
+          });
+        });
+      }
+
+      renderExperience();
+
+      // ---------- 2. Copy Email with Toast ----------
+      const copyEmailBtn = document.getElementById('copyEmailBtn');
+      const toastEl = document.getElementById('toast');
+      const toastMsg = document.getElementById('toastMessage');
+      let toastTimeout = null;
+
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toastEl.classList.remove('translate-y-20', 'opacity-0');
+        toastEl.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastEl.classList.add('translate-y-20', 'opacity-0');
+          toastEl.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      copyEmailBtn.addEventListener('click', () => {
+        const email = 'chathurnawarathne@gmail.com';
+        const tempInput = document.createElement('textarea');
+        tempInput.value = email;
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          showToast('EMAIL COPIED TO CLIPBOARD');
+        } catch (err) {
+          showToast('PRESS CTRL+C TO COPY');
+        }
+        document.body.removeChild(tempInput);
+      });
+
+      // ---------- 4. Mobile Menu & Navbar Border on Scroll ----------
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      const navbar = document.getElementById('navbar');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+      });
+
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 30) {
+          navbar.classList.add('border-hairline');
+          navbar.classList.remove('border-transparent');
+        } else {
+          navbar.classList.remove('border-hairline');
+          navbar.classList.add('border-transparent');
+        }
+      }, { passive: true });
+
+      // ---------- 5. IntersectionObserver Scroll Reveals ----------
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+        revealEls.forEach(el => observer.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
